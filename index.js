@@ -12,8 +12,10 @@ const port = process.env.PORT || 3002
 app.use(express.json({limit:'20mb'}))
 app.use(express.urlencoded({extended:true,limit:'20mb'}))
 const authRoutes = require('./routers/auth')
+const doctorRoutes = require('./routers/doctor')
 
 app.use('/api/auth',authRoutes)
+app.use('/api/doctor',doctorRoutes)
 
 const setupServer = async()=>{
     await connectdb()
