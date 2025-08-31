@@ -3,9 +3,10 @@
  * @returns { Promise<void> }
  */
 exports.up = function(knex) {
+    
   return knex.schema.createTable('doctors',(table)=>{
     table.uuid('id').primary().defaultTo(knex.raw('gen_random_uuid()'))
-    
+
     table.uuid('user_id').notNullable().references('id').inTable('users').onDelete('CASCADE')
 
     table.string('name',50).notNullable()
@@ -17,6 +18,10 @@ exports.up = function(knex) {
     table.string('location',255).nullable() //need to be normalized, because of time limit, can do later.
 
     table.string('profilePicture',255).nullable() // can be url or uploaded path
+
+
+    table.specificType('availableDays','text[]').nullable()
+    table.jsonb('availableHours').nullable()
 
     table.timestamps(true,true)
 
@@ -34,5 +39,5 @@ exports.up = function(knex) {
  * @returns { Promise<void> }
  */
 exports.down = function(knex) {
-  
+  return knex.schema.dropTable('doctors')
 };
