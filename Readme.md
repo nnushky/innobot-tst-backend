@@ -1,4 +1,4 @@
-# Innobot Interview Test – Doctors Appointments App
+# Innobot Test – Doctors Appointments App
 
 ## Tech Stack
 - **Frontend**: Next.js (with Bootstrap)
