@@ -4,6 +4,101 @@ const { db } = require('./db/db')
 
 const bcrypt = require('bcryptjs')
 
+const createAppointment = async (req, res) => {
+    try {
+        const { doctorId, date, time, notes } = req.body
+        const patientId = req.user.id
+
+        if (doctorId == '' || date == '' || time == '' || notes == '') {
+            return res.status(400).json({
+                success: false,
+                message: "Some or few fields are empty"
+            })
+        }
+
+
+        const result = await db.raw(`INSERT INTO appointments("patientId","doctorId",date,time,notes) VALUES(?,?,?,?,?) 
+                                     RETURNING id,"patientId","doctorId",date,time,notes`, [patientId, doctorId, date, time, notes])
+
+
+        if (result.rows.length > 0) {
+            const appointment = result.rows[0]
+            res.status(200).json({
+                success: true,
+                message: 'Doctor Appointment Saved Success',
+                appointment: appointment
+            })
+
+        } else {
+            return res.status(500).json(
+                {
+                    success: false,
+                    message: "Internal Server error"
+                }
+            )
+        }
+
+
+
+        // console.log(req.user)
+    } catch (error) {
+        return res.status(500).json(
+            {
+                success: false,
+                message: "Internal Server error" + error.message
+            }
+        )
+    }
+}
+
+
+
+const createMedicalRecord = async (req, res) => {
+    try {
+        const { patientId,appointmentId,diagnosis, prescription, attachments } = req.body
+        const doctorId = req.user.id
+
+        if (doctorId == '' || appointmentId =='') {
+            return res.status(400).json({
+                success: false,
+                message: "Some or few fields are empty"
+            })
+        }
+
+
+        const result = await db.raw(`INSERT INTO medicalrecords("patientId","doctorId","appointmentId",diagnosis, prescription, attachments) VALUES(?,?,?,?,?,?) 
+                                     RETURNING id,"patientId","doctorId","appointmentId",diagnosis, prescription, attachments`, [patientId, doctorId, appointmentId, diagnosis, prescription,attachments])
+
+
+        if (result.rows.length > 0) {
+            const appointment = result.rows[0]
+            res.status(200).json({
+                success: true,
+                message: 'Medical Record Saved Success',
+                appointment: appointment
+            })
+
+        } else {
+            return res.status(500).json(
+                {
+                    success: false,
+                    message: "Internal Server error"
+                }
+            )
+        }
+
+
+
+        // console.log(req.user)
+    } catch (error) {
+        return res.status(500).json(
+            {
+                success: false,
+                message: "Internal Server error" + error.message
+            }
+        )
+    }
+}
 
 const registerDoctor = async (req, res) => {
     try {
@@ -79,4 +174,5 @@ const registerDoctor = async (req, res) => {
 }
 
 
-module.exports = { registerDoctor }
+
+module.exports = { registerDoctor, createAppointment,createMedicalRecord }
