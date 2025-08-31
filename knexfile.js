@@ -8,9 +8,10 @@ module.exports = {
   development: {
     client: 'postgresql',
     connection: {
-      database: 'innobot_test',
-      user:     'innobot_user',
-      password: 'innobot123'
+      database: 'innobottest',
+      user:     'innobottest',
+      password: 'innobottest',
+      port:5432
     },
     pool: {
       min: 2,
